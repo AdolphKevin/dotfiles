@@ -12,6 +12,8 @@ LINKS=(
   "zsh/.p10k.zsh:$HOME/.p10k.zsh"
   "zsh/.zprofile:$HOME/.zprofile"
   "rex/init.lua:$HOME/.config/rex/init.lua"
+  "helix/config.toml:$HOME/.config/helix/config.toml"
+  "helix/languages.toml:$HOME/.config/helix/languages.toml"
 )
 
 link() {
@@ -50,6 +52,11 @@ if [ "${1:-}" = "--rex-settings" ]; then
   if pgrep -xq Rex; then echo "  请先退出 Rex 再运行 ./install.sh --rex-settings"; exit 1; fi
   "$DOT/rex/settings.sh"; echo "  已应用，启动 Rex 生效"
 fi
+
+echo "==> 外部依赖检查"
+for c in hx goimports macism; do
+  command -v "$c" >/dev/null && echo "  ok      $c" || echo "  missing $c（见 README「外部依赖」）"
+done
 
 command -v rex >/dev/null && rex config check >/dev/null 2>&1 && rex config reload >/dev/null 2>&1 && echo "==> Rex 配置已重新加载" || true
 echo "完成。执行 exec zsh 重新加载 shell。"

@@ -1,6 +1,6 @@
 # dotfiles
 
-Rex 快捷键 + zsh（oh-my-zsh / powerlevel10k / 插件）+ Rex App 外观设置。
+Rex 快捷键 + zsh（oh-my-zsh / powerlevel10k / 插件）+ Rex App 外观设置 + Helix 编辑器配置。
 
 | 仓库文件 | 链接到 |
 |---|---|
@@ -8,8 +8,20 @@ Rex 快捷键 + zsh（oh-my-zsh / powerlevel10k / 插件）+ Rex App 外观设�
 | `zsh/.p10k.zsh` | `~/.p10k.zsh` |
 | `zsh/.zprofile` | `~/.zprofile` |
 | `rex/init.lua` | `~/.config/rex/init.lua` |
+| `helix/config.toml` | `~/.config/helix/config.toml` |
+| `helix/languages.toml` | `~/.config/helix/languages.toml` |
 
 本机专属的 alias、路径、密钥不进仓库：放在各电脑自己的 `~/.bash_profile` 或 `~/.zshrc.local`，`.zshrc` 存在就加载。
+
+## 外部依赖
+
+`install.sh` 会检查，缺了只提示不自动装：
+
+| 程序 | 用途 | 安装 |
+|---|---|---|
+| `hx` | Helix 编辑器 | `brew install helix` |
+| `goimports` | Helix 里 Go 保存时格式化 | `go install golang.org/x/tools/cmd/goimports@latest` |
+| `macism` | Helix 按 Esc 时切回英文输入法 | `brew install laishulu/homebrew/macism` |
 
 ## 新电脑
 

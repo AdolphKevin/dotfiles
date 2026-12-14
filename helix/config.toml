@@ -1,0 +1,38 @@
+# 用终端（Rex）自己的背景和 16 色调色板，与 Rex 主题保持一致，随 Rex 深浅色切换。
+# 想换主题：在 hx 里输入 :theme 再按 Tab，可边选边实时预览。
+theme = "base16_transparent"
+
+[editor]
+# 状态栏按模式变色（普通 / 插入 / 选择）。
+color-modes = true
+# Rex 支持波浪下划线；终端类型是 xterm-256color 时 Helix 检测不到，这里直接打开。
+undercurl = true
+# 打开多个文件时在顶部显示标签栏。
+bufferline = "multiple"
+end-of-line-diagnostics = "hint"   # 行尾显示诊断
+
+[editor.inline-diagnostics]
+cursor-line = "warning"            # 光标所在行展开诊断全文
+
+[editor.file-picker]
+hidden = false                     # 找文件时显示 .tw/ 这类点目录
+
+[editor.cursor-shape]
+insert = "bar"
+select = "underline"
+
+[editor.indent-guides]
+render = true
+
+[keys.normal]
+C-s = ":w"                         # Ctrl-s 保存
+
+[keys.normal.space]
+i = ":toggle file-picker.git-ignore"  # 切换文件搜索是否过滤 .gitignore，切完再按 Space f
+# 复制当前文件路径到系统剪贴板：Space o 相对路径，Space O 绝对路径。
+# 不要写成 printf %s '…'，Helix 会把 %s 当成自己的语法。
+o = ":sh printf '%{buffer_name}' | pbcopy"
+O = ":sh realpath '%{buffer_name}' | tr -d '\\n' | pbcopy"
+
+[keys.insert]
+esc = ["normal_mode", ":sh macism com.apple.keylayout.ABC"]

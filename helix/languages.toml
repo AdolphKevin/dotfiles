@@ -1,0 +1,13 @@
+# 各语言的设置。Helix 内置的默认配置会和这里合并，这里只写要改的项。
+
+[[language]]
+name = "go"
+auto-format = true                 # 保存时自动格式化
+# 用 goimports 格式化：在 gofmt 基础上补全缺失的 import、删掉没用到的 import 并排序。
+formatter = { command = "goimports" }
+
+[[language]]
+name = "markdown"
+# 长行在第 80 列软折行显示（窗口更窄时按窗口宽度），只影响显示，不往文件里插换行。
+text-width = 80
+soft-wrap = { enable = true, wrap-at-text-width = true }
