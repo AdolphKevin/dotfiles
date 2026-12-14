@@ -14,7 +14,7 @@ Rex 快捷键 + zsh（oh-my-zsh / powerlevel10k / 插件）+ Rex App 外观设�
 ## 新电脑
 
 ```bash
-git clone <仓库地址> ~/dotfiles
+git clone https://github.com/AdolphKevin/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 ./install.sh                  # 依赖 + 软链接；已有文件会备份为 .bak.<时间>
 # 退出 Rex 后：
