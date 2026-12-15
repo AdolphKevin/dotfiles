@@ -127,3 +127,9 @@ source $ZSH/oh-my-zsh.sh
 [[ -f "$HOME/.local/bin/env" ]] && . "$HOME/.local/bin/env"
 
 export PATH="$HOME/.local/bin:$PATH"
+
+# 启动 Helix 前切到英文（ABC），避免中文输入法吞掉普通模式的 i / j / k 等命令键。
+# 插入模式按 Esc 切回 ABC 的配置在 helix/config.toml。
+if command -v macism >/dev/null; then
+  hx() { macism com.apple.keylayout.ABC >/dev/null 2>&1; command hx "$@"; }
+fi
