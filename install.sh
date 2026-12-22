@@ -55,7 +55,7 @@ fi
 
 echo "==> 外部依赖检查"
 for c in hx goimports macism; do
-  command -v "$c" >/dev/null && echo "  ok      $c" || echo "  missing $c（见 README「外部依赖」）"
+  command -v "$c" >/dev/null && echo "  ok      $c" || echo "  missing ${c}（见 README「外部依赖」）"
 done
 
 command -v rex >/dev/null && rex config check >/dev/null 2>&1 && rex config reload >/dev/null 2>&1 && echo "==> Rex 配置已重新加载" || true

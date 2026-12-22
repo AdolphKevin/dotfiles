@@ -86,6 +86,15 @@ plugins=(
     zsh-syntax-highlighting
 )
 
+# 加载 Homebrew（Apple Silicon / Intel）。PATH 里已有 brew 时跳过，避免改变现有顺序。
+# 放在 oh-my-zsh 之前，让 brew 安装的补全能被识别。
+if ! command -v brew >/dev/null; then
+  for _brew in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+    [[ -x $_brew ]] && eval "$($_brew shellenv zsh)" && break
+  done
+  unset _brew
+fi
+
 source $ZSH/oh-my-zsh.sh
 
 # User configuration
